@@ -3,13 +3,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
-  Clapperboard,
   Heart,
+  MessageSquareQuote,
 } from "lucide-react";
 import HeroArt from "@/components/HeroArt";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
-import { studentVideos } from "@/data/students";
+import { studentMessages, voiceNoteCount } from "@/data/messages";
 import styles from "./page.module.css";
 
 const parts = [
@@ -17,9 +17,9 @@ const parts = [
     href: "/students",
     number: "01",
     title: "Messages",
-    description: "Short birthday videos from the students you have taught.",
-    meta: `${String(studentVideos.length).padStart(2, "0")} video messages`,
-    icon: Clapperboard,
+    description: "Birthday messages and voice notes from the students you have taught.",
+    meta: `${String(studentMessages.length).padStart(2, "0")} messages · ${String(voiceNoteCount).padStart(2, "0")} voice notes`,
+    icon: MessageSquareQuote,
   },
   {
     href: "/tribute",
@@ -80,7 +80,7 @@ export default function HomePage() {
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
                 <Link href="/students" className={styles.secondaryButton}>
-                  Watch the messages
+                  Read the messages
                 </Link>
               </div>
             </Reveal>
@@ -89,7 +89,7 @@ export default function HomePage() {
           <HeroArt />
         </div>
       </section>
-
+      
       <section className={styles.noteSection} aria-labelledby="note-heading">
         <div className={styles.noteInner}>
           <Reveal>

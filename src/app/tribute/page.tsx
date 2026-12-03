@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowLeft, Heart } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
-import { participantNames } from "@/data/students";
 import styles from "./tribute.module.css";
 
 export const metadata: Metadata = {
@@ -62,31 +61,6 @@ export default function TributePage() {
               </p>
             </div>
           </div>
-        </Reveal>
-
-        <Reveal delay={0.14}>
-          <section className={styles.namesSection} aria-labelledby="participants-heading">
-            <div className={styles.namesHead}>
-              <p className={styles.sectionLabel}>
-                <span className={styles.smallRule} aria-hidden="true" />
-                With love from
-              </p>
-              <h2 className={styles.sectionTitle} id="participants-heading">
-                Every one of us.
-              </h2>
-            </div>
-
-            <ul className={styles.namesGrid}>
-              {participantNames.map((name) => (
-                <li key={name} className={styles.nameItem}>
-                  {name}
-                </li>
-              ))}
-            </ul>
-            <p className={styles.namesNote}>
-              Names will be added here as each student’s contribution is collected.
-            </p>
-          </section>
         </Reveal>
 
         <Reveal delay={0.16}>

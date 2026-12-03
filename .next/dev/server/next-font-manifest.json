@@ -1,6 +1,6 @@
 {
   "app": {
-    "[project]/src/app/page": [
+    "[project]/src/app/_not-found/page": [
       "static/media/1dd1cdb7b7c7a1cb-s.p.0-l1re6085dkr.woff2",
       "static/media/41555844e9c72566-s.p.3ogsxjq_m-7-5.woff2",
       "static/media/0c4826d4cbf15248-s.p.2t2ct0u059see.woff2",

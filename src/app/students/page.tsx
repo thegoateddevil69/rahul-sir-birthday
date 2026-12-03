@@ -1,40 +1,44 @@
 import type { Metadata } from "next";
-import { Film } from "lucide-react";
+import { AudioLines } from "lucide-react";
+import MessageCard from "@/components/MessageCard";
 import PageHeader from "@/components/PageHeader";
-import VideoGallery from "@/components/VideoGallery";
-import { studentVideos } from "@/data/students";
+import { studentMessages, voiceNoteCount } from "@/data/messages";
 import styles from "./students.module.css";
 
 export const metadata: Metadata = {
   title: "Messages",
   description:
-    "Short birthday video messages from students, recorded with gratitude for Rahul Sir.",
+    "Birthday messages and voice notes from the students of Rahul Sir, collected for his birthday.",
 };
 
 export default function StudentsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Video messages"
+        eyebrow="From the class"
         title={
           <>
             In their <em>own words.</em>
           </>
         }
-        description="Short messages from the students you have taught, recorded for your birthday. Each one is a little thank-you, a small story, and a wish for the year ahead."
-        meta={`${String(studentVideos.length).padStart(2, "0")} messages from the class`}
+        description="Messages and voice notes from the students you have taught, gathered for your birthday. Each one is a little thank-you, a small story, and a wish for the year ahead."
+        meta={`${String(studentMessages.length).padStart(2, "0")} messages · ${String(voiceNoteCount).padStart(2, "0")} voice notes`}
         mark="02"
       />
 
       <section className={styles.section}>
         <div className={styles.inner}>
-          <VideoGallery videos={studentVideos} />
+          <div className={styles.grid}>
+            {studentMessages.map((message, index) => (
+              <MessageCard key={message.id} message={message} index={index} />
+            ))}
+          </div>
 
           <div className={styles.note}>
-            <Film size={18} strokeWidth={1.5} aria-hidden="true" />
+            <AudioLines size={18} strokeWidth={1.5} aria-hidden="true" />
             <p>
-              More messages will appear here as they are recorded and added by the class.
-              Each card becomes playable the moment its video arrives.
+              The voice notes are kept here exactly as the class recorded them, so their voices
+              stay part of the tribute. Tap play on any card to listen.
             </p>
           </div>
         </div>
