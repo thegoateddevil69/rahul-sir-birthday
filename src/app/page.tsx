@@ -40,7 +40,7 @@ export default function HomePage() {
             <Reveal>
               <p className={styles.eyebrow}>
                 <span className={styles.eyebrowRule} aria-hidden="true" />
-                A birthday tribute · 2026
+                A birthday tribute ·   2026
               </p>
             </Reveal>
 
